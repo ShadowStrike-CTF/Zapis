@@ -32,7 +32,7 @@ classifiers = [
 
 [project.optional-dependencies]
 test = ["pytest>=8", "httpx2>=2.0"]
-# Ph3 browser e2e (tests/test_e2e_import.py) — test-only, never a runtime dependency (INV-P3-4).
+# Browser end-to-end test (tests/test_e2e_import.py): test-only, never a runtime dependency.
 e2e = ["playwright>=1.40"]
 
 [project.scripts]
@@ -43,6 +43,10 @@ zapis = "zapis.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/zapis"]
+
+[tool.pytest.ini_options]
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
 
 [tool.hatch.build.targets.sdist]
 exclude = ["TEMPLATE_GUIDE.md", "CLAUDE.md", "CLAUDE.local.md"]
