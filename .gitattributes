@@ -1,0 +1,2 @@
+# Keep LF on every OS: some tests compare exact text.
+* text=auto eol=lf
